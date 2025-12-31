@@ -1,0 +1,30 @@
+name: 
+
+on:
+  push:
+     branches:
+       - main
+
+jobs:
+   build:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v3
+       - name: Set up Python
+         uses: actions/setup-python@v4
+         with:
+           python-version: 3.10
+       - name: Install dependencies
+         run: I
+           python -m pip install --upgrade pip setuptools wheel
+           pip install cython buildozer
+       - name: Build APK
+         run: I
+           buildozer android debug
+       - name: Upload APK
+         uses: actions/upload-artifact@v3 
+         with: 
+            name: MockInterviewAI
+            path: bin/*.apk
+with
+         
